@@ -1,0 +1,12 @@
+{
+  "requires": {
+    "db": "hana",
+    "[production]": {
+      "multitenancy": true
+    },
+    "[with-mtx]": {
+      "multitenancy": true
+    }
+  },
+  "profile": "with-mtx-sidecar"
+}

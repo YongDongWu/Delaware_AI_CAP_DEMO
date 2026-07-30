@@ -1,0 +1,147 @@
+_schema-version: 3.3.0
+ID: Delaware_AI_CAP_DEMO
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+modules:
+  - name: Delaware_AI_CAP_DEMO-srv
+    type: java
+    path: srv
+    parameters:
+      instances: 1
+      buildpack: sap_java_buildpack_jakarta
+    properties:
+      SPRING_PROFILES_ACTIVE: cloud
+      JBP_CONFIG_COMPONENTS: "jres: ['com.sap.xs.java.buildpack.jre.SAPMachineJRE']"
+      JBP_CONFIG_SAP_MACHINE_JRE: '{ version: 21.+ }'
+    build-parameters:
+      builder: custom
+      commands:
+        - mvn clean package -DskipTests=true --batch-mode
+      build-result: target/*-exec.jar
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: Delaware_AI_CAP_DEMO-db
+      - name: vehicles-management-auth
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: srv
+            validity-type: DAYS
+            validity: 365
+      - name: mtx-api
+        properties:
+          CDS_MULTITENANCY_SIDECAR_URL: ~{mtx-url}
+
+  - name: Delaware_AI_CAP_DEMO-mtx
+    type: nodejs
+    path: mtx/sidecar
+    deployed-after:
+      - Delaware_AI_CAP_DEMO-srv
+    requires:
+      - name: Delaware_AI_CAP_DEMO-db
+      - name: vehicles-management-auth
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: mtx-sidecar
+            validity-type: DAYS
+            validity: 365
+    build-parameters:
+      builder: custom
+      build-result: gen
+      commands:
+        - npm run build
+    parameters:
+      instances: 1
+      memory: 256M
+      disk-quota: 512M
+    provides:
+      - name: mtx-api
+        properties:
+          mtx-url: ${default-url}
+
+  # -------------------------------------------------------
+  # Approuter — handles IAS login and forwards requests to srv
+  # TODO: create app/router/ with xs-app.json and package.json
+  # -------------------------------------------------------
+  - name: Delaware_AI_CAP_DEMO-approuter
+    type: approuter.nodejs
+    path: approuter                  # TODO: adjust if your router directory differs
+    deployed-after:
+      - Delaware_AI_CAP_DEMO-srv
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+      keep-existing-routes: true
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: vehicles-management-auth
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: approuter
+            validity-type: DAYS
+            validity: 365
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+          app-url: ${protocol}://${default-uri}
+
+resources:
+  - name: vehicles-management-auth
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: app-api
+    parameters:
+      service: identity
+      service-name: vehicles-management-auth
+      service-plan: application
+      config:
+        display-name: vehicles-management-auth
+        oauth2-configuration:
+          redirect-uris:
+            - https://*.cfapps.us10.hana.ondemand.com/**
+          post-logout-redirect-uris:
+            - https://*.cfapps.us10.hana.ondemand.com/*/logout.html
+        xsuaa-cross-consumption: true
+        authorization:
+          enabled: true
+
+  - name: Delaware_AI_CAP_DEMO-db
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: service-manager
+      service-plan: container
+
+  - name: Delaware_AI_CAP_DEMO-registry
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: srv-api
+    parameters:
+      service: saas-registry
+      service-plan: application
+      config:
+        xsappname: delaware-ai-cap-demo-${org}-${space}
+        appName: delaware-ai-cap-demo-${org}-${space}
+        displayName: Delaware_AI_CAP_DEMO
+        description: A simple CAP project.
+        category: 'Category'
+        appUrls:
+          getDependencies: ~{srv-api/srv-url}/mt/v1.0/subscriptions/dependencies
+          onSubscription: ~{srv-api/srv-url}/mt/v1.0/subscriptions/tenants/{tenantId}
+          onSubscriptionAsync: true
+          onUnSubscriptionAsync: true
+          onUpdateDependenciesAsync: true
+          callbackTimeoutMillis: 300000 # Increase if your deployments are taking longer than that

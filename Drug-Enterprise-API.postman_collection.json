@@ -1,0 +1,467 @@
+{
+  "info": {
+    "name": "Drug Enterprise API",
+    "description": "药品经营企业管理服务 API 测试集合\n\n支持 OData V4 和 V2 协议\n\n服务地址: http://localhost:4004",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "OData V4",
+      "item": [
+        {
+          "name": "1. 查询所有企业",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"]
+            },
+            "description": "查询所有药品经营企业记录"
+          },
+          "response": []
+        },
+        {
+          "name": "2. 查询单个企业",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises('91110000MA001ABC12')",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises('91110000MA001ABC12')"]
+            },
+            "description": "根据社会信用代码查询单个企业"
+          },
+          "response": []
+        },
+        {
+          "name": "3. 创建新企业",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socialCreditCode\": \"91500000MA006PQR12\",\n  \"enterpriseName\": \"重庆安康药业有限公司\",\n  \"licenseNo\": \"渝药经营许20240010\",\n  \"registerAddress\": \"重庆市渝中区解放碑步行街50号\",\n  \"legalRepresentative\": \"李明\",\n  \"enterprisePrincipal\": \"王芳\",\n  \"qualityPrincipal\": \"张强\",\n  \"warehouseAddress\": \"重庆市渝北区物流园区12号\",\n  \"businessMode\": \"批发\",\n  \"businessScope\": \"化学药制剂、中成药、生物制品\",\n  \"dailySupervisionOrg\": \"重庆市渝中区市场监督管理局\",\n  \"complaintPhone\": \"12315\",\n  \"issueAuthority\": \"重庆市药品监督管理局\",\n  \"signPerson\": \"刘伟\",\n  \"issueDate\": \"2024-01-10\",\n  \"validUntilDate\": \"2029-01-09\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"]
+            },
+            "description": "创建新的药品经营企业记录"
+          },
+          "response": []
+        },
+        {
+          "name": "4. 更新企业信息",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"complaintPhone\": \"12345\",\n  \"warehouseAddress\": \"重庆市渝北区新物流中心20号\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises('91500000MA006PQR12')",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises('91500000MA006PQR12')"]
+            },
+            "description": "部分更新企业信息（PATCH）"
+          },
+          "response": []
+        },
+        {
+          "name": "5. 删除企业",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises('91500000MA006PQR12')",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises('91500000MA006PQR12')"]
+            },
+            "description": "删除指定的企业记录"
+          },
+          "response": []
+        },
+        {
+          "name": "6. $select - 选择字段",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$select=enterpriseName,socialCreditCode,licenseNo,businessMode",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$select",
+                  "value": "enterpriseName,socialCreditCode,licenseNo,businessMode"
+                }
+              ]
+            },
+            "description": "只返回指定的字段"
+          },
+          "response": []
+        },
+        {
+          "name": "7. $filter - 过滤批发企业",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$filter=businessMode eq '批发'",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$filter",
+                  "value": "businessMode eq '批发'"
+                }
+              ]
+            },
+            "description": "过滤查询经营方式为批发的企业"
+          },
+          "response": []
+        },
+        {
+          "name": "8. $filter - 模糊查询企业名称",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$filter=contains(enterpriseName,'康')",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$filter",
+                  "value": "contains(enterpriseName,'康')"
+                }
+              ]
+            },
+            "description": "查询企业名称包含'康'的企业"
+          },
+          "response": []
+        },
+        {
+          "name": "9. $orderby - 排序",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$orderby=createdAt desc",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$orderby",
+                  "value": "createdAt desc"
+                }
+              ]
+            },
+            "description": "按创建时间降序排序"
+          },
+          "response": []
+        },
+        {
+          "name": "10. $top & $skip - 分页",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$top=3&$skip=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$top",
+                  "value": "3"
+                },
+                {
+                  "key": "$skip",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "分页查询：获取前3条记录"
+          },
+          "response": []
+        },
+        {
+          "name": "11. $count - 计数",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises/$count",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises", "$count"]
+            },
+            "description": "获取总记录数"
+          },
+          "response": []
+        },
+        {
+          "name": "12. 组合查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/drug/DrugBusinessEnterprises?$select=enterpriseName,licenseNo,businessMode&$filter=businessMode eq '批发'&$orderby=createdAt desc&$top=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$select",
+                  "value": "enterpriseName,licenseNo,businessMode"
+                },
+                {
+                  "key": "$filter",
+                  "value": "businessMode eq '批发'"
+                },
+                {
+                  "key": "$orderby",
+                  "value": "createdAt desc"
+                },
+                {
+                  "key": "$top",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "组合使用多个查询选项"
+          },
+          "response": []
+        },
+        {
+          "name": "13. 获取元数据",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4004/drug/$metadata",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["drug", "$metadata"]
+            },
+            "description": "获取 OData V4 服务元数据（XML格式）"
+          },
+          "response": []
+        }
+      ],
+      "description": "OData V4 协议相关的 API 请求"
+    },
+    {
+      "name": "OData V2",
+      "item": [
+        {
+          "name": "1. 查询所有企业 (V2)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/odata/v2/drug/DrugBusinessEnterprises?$format=json",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["odata", "v2", "drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$format",
+                  "value": "json"
+                }
+              ]
+            },
+            "description": "OData V2 查询所有企业（注意路径和参数）"
+          },
+          "response": []
+        },
+        {
+          "name": "2. 创建新企业 (V2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socialCreditCode\": \"91420000MA007STU34\",\n  \"enterpriseName\": \"武汉健民药业有限公司\",\n  \"licenseNo\": \"鄂药经营许20240015\",\n  \"registerAddress\": \"湖北省武汉市汉口中山大道100号\",\n  \"legalRepresentative\": \"依赖包\",\n  \"businessMode\": \"零售连锁\",\n  \"businessScope\": \"化学药制剂、中成药\",\n  \"issueDate\": \"2024-02-15\",\n  \"validUntilDate\": \"2029-02-14\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4004/odata/v2/drug/DrugBusinessEnterprises",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["odata", "v2", "drug", "DrugBusinessEnterprises"]
+            },
+            "description": "OData V2 创建新企业"
+          },
+          "response": []
+        },
+        {
+          "name": "3. $filter - 过滤 (V2)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4004/odata/v2/drug/DrugBusinessEnterprises?$format=json&$filter=businessMode eq '批发'",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["odata", "v2", "drug", "DrugBusinessEnterprises"],
+              "query": [
+                {
+                  "key": "$format",
+                  "value": "json"
+                },
+                {
+                  "key": "$filter",
+                  "value": "businessMode eq '批发'"
+                }
+              ]
+            },
+            "description": "OData V2 过滤查询"
+          },
+          "response": []
+        },
+        {
+          "name": "4. 获取元数据 (V2)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4004/odata/v2/drug/$metadata",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4004",
+              "path": ["odata", "v2", "drug", "$metadata"]
+            },
+            "description": "获取 OData V2 服务元数据（XML格式）"
+          },
+          "response": []
+        }
+      ],
+      "description": "OData V2 协议相关的 API 请求（兼容性）"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4004",
+      "type": "string"
+    }
+  ]
+}

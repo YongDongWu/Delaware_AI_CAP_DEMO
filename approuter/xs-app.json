@@ -1,0 +1,15 @@
+{
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/odata/(.*)$",
+      "destination": "srv-api",
+      "authenticationType": "ias"
+    },
+    {
+      "source": "^/(.*)$",
+      "destination": "srv-api",
+      "authenticationType": "ias"
+    }
+  ]
+}

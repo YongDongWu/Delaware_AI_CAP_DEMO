@@ -1,0 +1,72 @@
+{
+  "xsappname": "drug-enterprise-service",
+  "tenant-mode": "dedicated",
+  "description": "药品经营企业管理服务安全配置",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Read",
+      "description": "查看药品经营企业数据"
+    },
+    {
+      "name": "$XSAPPNAME.Write",
+      "description": "编辑药品经营企业数据"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "管理药品经营企业系统"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "查看者 - 可以查看药品经营企业数据",
+      "scope-references": [
+        "$XSAPPNAME.Read"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Editor",
+      "description": "编辑者 - 可以查看和编辑药品经营企业数据",
+      "scope-references": [
+        "$XSAPPNAME.Read",
+        "$XSAPPNAME.Write"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Administrator",
+      "description": "管理员 - 完全访问权限",
+      "scope-references": [
+        "$XSAPPNAME.Read",
+        "$XSAPPNAME.Write",
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "DrugEnterpriseViewer",
+      "description": "药品经营企业查看者",
+      "role-template-references": [
+        "$XSAPPNAME.Viewer"
+      ]
+    },
+    {
+      "name": "DrugEnterpriseEditor",
+      "description": "药品经营企业编辑者",
+      "role-template-references": [
+        "$XSAPPNAME.Editor"
+      ]
+    },
+    {
+      "name": "DrugEnterpriseAdmin",
+      "description": "药品经营企业管理员",
+      "role-template-references": [
+        "$XSAPPNAME.Administrator"
+      ]
+    }
+  ]
+}
