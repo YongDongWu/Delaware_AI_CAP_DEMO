@@ -33,4 +33,7 @@ entity DrugBusinessEnterprise : cuid, managed {
   // 监管信息
   dailySupervisionOrg       : String(200) @title: '属地日常监管药监局机构' @default: '';
   complaintPhone            : String(50) @title: '监管投诉举报电话' @default: '';
+
+  // 证照校验结果（虚拟字段，不持久化）
+  virtual isCheck           : String(1) @title: '证照校验结果';
 }

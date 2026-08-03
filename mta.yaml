@@ -122,8 +122,8 @@ resources:
   - name: Delaware_AI_CAP_DEMO-db
     type: org.cloudfoundry.managed-service
     parameters:
-      service: service-manager
-      service-plan: container
+      service: hana
+      service-plan: hdi-shared
 
   - name: Delaware_AI_CAP_DEMO-registry
     type: org.cloudfoundry.managed-service

@@ -12,6 +12,9 @@ service DrugService @(path: '/drug') {
    * 支持完整的CRUD操作：查询(GET)、创建(POST)、更新(PUT/PATCH)、删除(DELETE)
    */
   @odata.draft.enabled: false
-  entity DrugBusinessEnterprises as projection on db.DrugBusinessEnterprise;
+  entity DrugBusinessEnterprises as projection on db.DrugBusinessEnterprise {
+    *,
+    isCheck
+  };
   
 }
